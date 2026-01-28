@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfiles - SPOTTER</title>
+    <link rel="stylesheet" href="../static/perfiles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Cinematográfico -->
+        <header class="cinema-header">
+            <div class="film-strip-top"></div>
+            <h2>🎬 PERFILES DE USUARIO</h2>
+            <p class="cinema-subtitle">Estadísticas del Sistema de Salas</p>
+            <div class="film-strip-bottom"></div>
+        </header>
+
+        <!-- Marquesina de Estadísticas -->
+        {% if resumen %}
+        <section class="cinema-marquee">
+            <div class="marquee-light left"></div>
+            
+            <div class="stats-showcase">
+                <div class="showcase-card users">
+                    <div class="card-icon">👥</div>
+                    <div class="card-content">
+                        <span class="card-label">Usuarios Activos</span>
+                        <span class="card-number">{{ resumen|length }}</span>
+                    </div>
+                </div>
+                
+                <div class="showcase-card registrations">
+                    <div class="card-icon">🎟️</div>
+                    <div class="card-content">
+                        <span class="card-label">Total Registros</span>
+                        {% set total = namespace(value=0) %}
+                        {% for usuario, datos in resumen.items() %}
+                            {% set total.value = total.value + datos.total %}
+                        {% endfor %}
+                        <span class="card-number">{{ total.value }}</span>
+                    </div>
+                </div>
+                
+               
+            </div>
+            
+            <div class="marquee-light right"></div>
+        </section>
+        {% endif %}
+
+        <!-- Tabla Principal -->
+        <section class="cinema-screen">
+            <div class="screen-header">
+                <h3>📽️ Detalle de Registros</h3>
+            </div>
+
+            {% if resumen %}
+            <div class="screen-content">
+                <table class="cinema-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Usuario</th>
+                            <th>Total Salas</th>
+                            <th>Códigos Registrados</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for usuario, datos in resumen.items() %}
+                        <tr class="table-row">
+                            <td class="td-id">{{ loop.index }}</td>
+                            <td class="td-username">
+                                <span class="user-badge">{{ usuario }}</span>
+                            </td>
+                            <td class="td-total">
+                                <span class="total-badge">{{ datos.total }}</span>
+                            </td>
+                            <td class="td-codes">
+                                <div class="codes-container">
+                                    {% for codigo in datos.salas %}
+                                    <span class="ticket-code">{{ codigo }}</span>
+                                    {% endfor %}
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Galería de Actividad -->
+            <div class="activity-gallery">
+                <h4>🌟 Actividad por Usuario</h4>
+                <div class="gallery-grid">
+                    {% for usuario, datos in resumen.items() %}
+                    <div class="poster-card">
+                        <div class="poster-header">
+                            <span class="poster-title">{{ usuario }}</span>
+                        </div>
+                        <div class="poster-body">
+                            <div class="poster-stat">
+                                <span class="stat-value">{{ datos.total }}</span>
+                                <span class="stat-text">sala{% if datos.total != 1 %}s{% endif %}</span>
+                            </div>
+                        </div>
+                        <div class="poster-footer">
+                            <div class="film-holes">
+                                <span></span><span></span><span></span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            {% else %}
+            <!-- Estado Vacío Cinematográfico -->
+            <div class="empty-cinema">
+                <div class="projector-icon">🎥</div>
+                <h4>Sala Vacía</h4>
+                <p>No hay registros disponibles en este momento</p>
+                <p class="empty-subtitle">Los datos aparecerán cuando los usuarios registren salas</p>
+                <a href="/salas" class="premiere-button">🎬 Registrar Primera Sala</a>
+            </div>
+            {% endif %}
+        </section>
+
+        <!-- Footer con Navegación -->
+        <footer class="cinema-footer">
+            <a href="/dashboard" class="exit-button">← Regresar</a>
+        </footer>
+    </div>
+</body>
+</html>

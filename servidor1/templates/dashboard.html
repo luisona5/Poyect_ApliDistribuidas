@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - SPOTTER</title>
+    <link rel="stylesheet" href="../static/dashboard.css">
+</head>
+<body>
+    <div class="cinema-background">
+        <div class="spotlight spotlight-left"></div>
+        <div class="spotlight spotlight-right"></div>
+    </div>
+    
+    <div class="container">
+        <header class="cinema-header">
+            
+            <div class="logo-cinema">
+                <span class="logo-text">🎬 SPOTTER</span>
+                <span class="logo-tagline">Sistema de gestion de salas</span>
+            </div>
+          >
+        </header>
+
+        <div class="welcome-marquee">
+          
+            <p class="welcome-message">
+                Bienvenido <strong>{{ usuario }}</strong> 
+            </p>
+           
+        </div>
+        
+        <section class="billboard-section">
+            <div class="billboard-header">
+                <h2>📊 EN CARTELERA</h2>
+            </div>
+            
+            <div class="stats-billboard">
+                <div class="stat-poster stat-total">
+                    <div class="poster-glow"></div>
+                    <div class="poster-content">
+                        <span class="poster-icon">🎟️</span>
+                        <span class="poster-label">Total de Salas</span>
+                        <span class="poster-number">{{ total }}</span>
+                    </div>
+                    <div class="poster-strip"></div>
+                </div>
+                
+               
+            </div>
+        </section>
+        
+        <nav class="cinema-menu">
+            <div class="menu-header">
+                <h3>🎥 ACCESO RÁPIDO</h3>
+            </div>
+            
+            <div class="menu-grid">
+                <a href="/salas" class="menu-ticket">
+                    <div class="ticket-perforation left"></div>
+                    <div class="ticket-body">
+                        <span class="ticket-icon">🎞️</span>
+                        <span class="ticket-title">Gestionar Salas</span>
+                        <span class="ticket-subtitle">Registrar y visualizar salas</span>
+                        <div class="ticket-barcode"></div>
+                    </div>
+                    <div class="ticket-perforation right"></div>
+                </a>
+                
+                <a href="/perfiles" class="menu-ticket">
+                    <div class="ticket-perforation left"></div>
+                    <div class="ticket-body">
+                        <span class="ticket-icon">👥</span>
+                        <span class="ticket-title">Perfiles de Usuario</span>
+                        <span class="ticket-subtitle">Estadísticas y actividad</span>
+                        <div class="ticket-barcode"></div>
+                    </div>
+                    <div class="ticket-perforation right"></div>
+                </a>
+            </div>
+        </nav>
+        
+        <!-- Footer con Salida -->
+        <footer class="cinema-footer">
+            <div class="exit-sign">
+                <a href="/logout" class="exit-button">SALIDA</a>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

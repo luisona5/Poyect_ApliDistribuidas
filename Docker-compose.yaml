@@ -1,0 +1,126 @@
+version: '3'
+
+services:
+
+  nginx:
+    container_name: NginxServer
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+    ports:
+      - 8080:80
+    depends_on:
+      - servidor1
+      - servidor2
+      - servidor3
+    networks:
+      - gestion-salas
+
+  DB-maestro:
+    image: mysql:8.0
+    container_name: DB-maestro
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: proyecto-salas
+    command: --server-id=1 --log-bin=mysql-bin --binlog-do-db=proyecto-salas
+    ports:
+      - "3308:3306"
+    networks:
+      - gestion-salas
+    volumes:
+      - ./data/maestro:/var/lib/mysql  
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5      
+  
+  DB-esclavo:
+    image: mysql:8.0
+    container_name: DB-esclavo
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: proyecto-salas
+    command: --server-id=2 --log-bin=mysql-bin --binlog-do-db=proyecto-salas
+    ports:
+      - "3309:3306"
+    networks:
+      - gestion-salas
+    volumes:
+      - ./data/esclavo:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  servidor1:
+    build:
+      context: ./servidor1
+      dockerfile: Dockerfile
+    container_name: Servidor1
+    ports:
+      - "5001:5000"
+    environment:
+      MYSQL_HOST: DB-maestro
+      MYSQL_USER: root
+      MYSQL_PASSWORD: root
+      MYSQL_DB: proyecto-salas
+    networks:
+      - gestion-salas
+    depends_on:
+      DB-maestro:
+        condition: service_healthy
+
+  servidor2:
+    build:
+      context: ./servidor2
+      dockerfile: Dockerfile
+    container_name: Servidor2
+    ports:
+      - "5002:5000"
+    environment:
+      MYSQL_HOST: DB-maestro
+      MYSQL_USER: root
+      MYSQL_PASSWORD: root
+      MYSQL_DB: proyecto-salas
+    networks:
+      - gestion-salas
+    depends_on:
+      DB-maestro:
+        condition: service_healthy
+
+  servidor3:
+    build:
+      context: ./servidor3
+      dockerfile: Dockerfile
+    container_name: Servidor3
+    ports:
+      - "5003:5000"
+    environment:
+      MYSQL_HOST: DB-maestro
+      MYSQL_USER: root
+      MYSQL_PASSWORD: root
+      MYSQL_DB: proyecto-salas
+    networks:
+      - gestion-salas
+    depends_on:
+      DB-maestro:
+        condition: service_healthy
+          
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: phpmyadmin
+    environment:
+      PMA_HOSTS: DB-maestro, DB-esclavo
+      PMA_ARBITRARY: 1
+    ports:
+      - "8081:80"
+    networks:
+      - gestion-salas
+
+networks:
+  gestion-salas:
+    driver: bridge
+
+volumes: {}
