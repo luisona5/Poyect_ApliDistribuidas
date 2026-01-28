@@ -8,7 +8,7 @@ app.secret_key = "clave_secreta"
 
 DB_HOST = os.environ.get('MYSQL_HOST', 'localhost')
 DB_USER = os.environ.get('MYSQL_USER', 'root')
-DB_PASSWORD = os.environ.get('MYSQL_PASSWORD', 'root')
+DB_PASSWORD = os.environ.get('MYSQL_PASSWORD', 'root')  
 DB_NAME = os.environ.get('MYSQL_DB', 'proyecto-salas')
 
 # Conexión a la DB con reintentos

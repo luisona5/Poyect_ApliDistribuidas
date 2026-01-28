@@ -28,7 +28,7 @@ services:
     networks:
       - gestion-salas
     volumes:
-      - ./data/maestro:/var/lib/mysql  
+      - ./Data/maestro:/var/lib/mysql  
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
       interval: 10s
@@ -47,7 +47,7 @@ services:
     networks:
       - gestion-salas
     volumes:
-      - ./data/esclavo:/var/lib/mysql
+      - ./Data/esclavo:/var/lib/mysql
 
   servidor1:
     build:
